@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Biyahero — Logistics OS · Design System
+
+   Color psychology for a courier/logistics business:
+   • Trust Blue (primary)  → reliability, security, professionalism
+   • Momentum Orange (accent) → speed, energy, things "on the move"
+   • Growth Green (success) → delivered, COD collected, positive metrics
+   • Slate neutrals + navy sidebar → premium "command-center" focus
+   ========================================================================== */
+:root {
+  /* Surfaces (light content canvas) */
+  --background: #f6f8fb;
+  --foreground: #0b1524;
+
+  --card: #ffffff;
+  --card-foreground: #0b1524;
+
+  --muted: #eef2f7;
+  --muted-foreground: #5b6b82;
+
+  --border: #e3e9f1;
+  --input: #d8e0ec;
+  --ring: #2563eb;
+
+  /* Brand — Trust Blue */
+  --primary: #2563eb;
+  --primary-foreground: #ffffff;
+
+  /* Accent — Momentum Orange */
+  --accent: #f97316;
+  --accent-foreground: #ffffff;
+
+  --secondary: #eef4ff;
+  --secondary-foreground: #1e293b;
+
+  /* Status palette */
+  --success: #15a34a;
+  --success-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --danger: #e11d48;
+  --danger-foreground: #ffffff;
+  --info: #0891b2;
+  --info-foreground: #ffffff;
+
+  /* Dark "command-center" sidebar */
+  --sidebar: #0c1726;
+  --sidebar-foreground: #c4d0e0;
+  --sidebar-muted: #6b7c95;
+  --sidebar-border: #1c2a3e;
+  --sidebar-active: #2563eb;
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-hover: #16243a;
+
+  --radius: 0.75rem;
+
+  --shadow-card: 0 1px 2px rgba(11, 21, 36, 0.04), 0 4px 16px rgba(11, 21, 36, 0.06);
+  --shadow-pop: 0 8px 30px rgba(11, 21, 36, 0.12);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+
+  --radius-xl: calc(var(--radius) + 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.2rem);
+  --radius-sm: calc(var(--radius) - 0.35rem);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Tidy, modern scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+  background-clip: content-box;
+}
+
+/* Leaflet needs an explicit height */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+  font-family: var(--font-sans);
+}
+
+/* Reusable surface elevation */
+.elevate {
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle entrance for content */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-in {
+  animation: fade-in-up 0.35s ease both;
+}
+
+@media print {
+  .print\:hidden {
+    display: none !important;
+  }
+}
