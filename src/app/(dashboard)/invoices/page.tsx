@@ -17,11 +17,11 @@ export default function InvoicesPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Invoicing" description="Auto-generated invoices, statement of account, at outstanding balances per client." />
+      <PageHeader title="Invoicing" description="Auto-generated invoices, statements of account, and outstanding balances per client." />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <StatCard label="Total billed" value={peso(total, { decimals: false })} icon={ReceiptText} tone="primary" />
-        <StatCard label="Bayad na" value={peso(paid, { decimals: false })} icon={CheckCircle2} tone="success" />
+        <StatCard label="Paid" value={peso(paid, { decimals: false })} icon={CheckCircle2} tone="success" />
         <StatCard label="Outstanding" value={peso(outstanding, { decimals: false })} icon={CircleDollarSign} tone="warning" />
         <StatCard label="Overdue" value={peso(overdue, { decimals: false })} icon={FileWarning} tone="danger" />
       </div>

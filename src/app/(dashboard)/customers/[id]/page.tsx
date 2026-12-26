@@ -59,7 +59,7 @@ export default async function CustomerDetailPage({ params }: { params: Promise<{
                   <TH>Tracking</TH>
                   <TH>Recipient</TH>
                   <TH>Status</TH>
-                  <TH>Bayad</TH>
+                  <TH>Payment</TH>
                   <TH className="text-right">Fee</TH>
                   <TH className="text-right">Date</TH>
                 </TR>

@@ -93,7 +93,7 @@ export default async function OrdersPage({
                   <TH>Service</TH>
                   <TH>Status</TH>
                   <TH>Driver</TH>
-                  <TH>Bayad / COD</TH>
+                  <TH>Payment / COD</TH>
                   <TH className="text-right">Created</TH>
                 </TR>
               </THead>
