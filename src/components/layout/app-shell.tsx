@@ -24,7 +24,12 @@ export function AppShell({
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
 
-  React.useEffect(() => setOpen(false), [pathname]);
+  // Close the menu when the page changes.
+  const [shownPath, setShownPath] = React.useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpen(false);
+  }
 
   const nav = (
     <nav className="flex flex-1 flex-col gap-5 overflow-y-auto px-3 py-4">

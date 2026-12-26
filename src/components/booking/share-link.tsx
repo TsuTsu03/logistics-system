@@ -4,10 +4,11 @@ import * as React from "react";
 import { Copy, ExternalLink, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+const noChanges = () => () => {};
+
 export function ShareLink() {
-  const [origin, setOrigin] = React.useState("");
   const [copied, setCopied] = React.useState(false);
-  React.useEffect(() => setOrigin(window.location.origin), []);
+  const origin = React.useSyncExternalStore(noChanges, () => window.location.origin, () => "");
   const url = `${origin}/book`;
 
   return (

@@ -3,6 +3,9 @@ import { getOrg, getProfile } from "@/lib/data";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { Info } from "lucide-react";
 
+// The demo data changes at runtime, so no page may keep a copy from the build.
+export const dynamic = "force-dynamic";
+
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const org = getOrg();
   const profile = getProfile();

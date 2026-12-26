@@ -1,6 +1,6 @@
-import { Truck, Wrench, AlertTriangle, Fuel } from "lucide-react";
+import { Truck, Wrench, AlertTriangle } from "lucide-react";
 import { getVehicles, getMaintenance, getExpenses } from "@/lib/data";
-import { peso, fmtDate } from "@/lib/format";
+import { expiresSoon, peso, fmtDate } from "@/lib/format";
 import { VEHICLE_TYPE } from "@/lib/constants";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatCard } from "@/components/ui/stat-card";
@@ -26,11 +26,7 @@ export default function FleetPage() {
 
   const active = vehicles.filter((v) => v.status === "active").length;
   const inMaint = vehicles.filter((v) => v.status === "maintenance").length;
-  const docAlerts = vehicles.filter((v) => {
-    const reg = v.registration_expiry ? +new Date(v.registration_expiry) : Infinity;
-    const ins = v.insurance_expiry ? +new Date(v.insurance_expiry) : Infinity;
-    return reg < Date.now() + 30 * DAY || ins < Date.now() + 30 * DAY;
-  });
+  const docAlerts = vehicles.filter((v) => expiresSoon(v.registration_expiry) || expiresSoon(v.insurance_expiry));
 
   const fuelByVehicle = (id: string) =>
     expenses.filter((e) => e.vehicle_id === id && e.category === "fuel").reduce((s, e) => s + e.amount, 0);
@@ -60,7 +56,7 @@ export default function FleetPage() {
           <CardContent className="flex flex-wrap gap-2">
             {docAlerts.map((v) => (
               <span key={v.id} className="rounded-md border border-warning/30 bg-warning/5 px-3 py-1.5 text-sm">
-                <b>{v.plate_no}</b> — {v.registration_expiry && +new Date(v.registration_expiry) < Date.now() + 30 * DAY ? "Registration" : "Insurance"}
+                <b>{v.plate_no}</b> — {expiresSoon(v.registration_expiry) ? "Registration" : "Insurance"}
               </span>
             ))}
           </CardContent>

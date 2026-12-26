@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Truck, PackageSearch } from "lucide-react";
 import { ORG_TAGLINE } from "@/lib/constants";
 import { getOrg } from "@/lib/data";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { BookingForm } from "@/components/booking/booking-form";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -33,6 +34,11 @@ export default function PublicBookPage() {
             Fill out the form below. You&rsquo;ll receive a tracking code to monitor your shipment.
           </p>
         </div>
+        {!isSupabaseConfigured() && (
+          <p className="mb-4 rounded-lg border border-warning/40 bg-warning/10 px-4 py-3 text-sm">
+            This is a shared demo. Other visitors can see what you enter, so please use made-up names and numbers.
+          </p>
+        )}
         <Card>
           <CardContent className="pt-6">
             <BookingForm mode="public" />

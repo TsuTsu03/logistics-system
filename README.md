@@ -31,13 +31,14 @@ NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-The application detects these values and switches from demo storage to its Supabase data layer. The migration contains the database schema, Row Level Security policies, tracking function, and realtime setup. Keep `.env.local` out of version control.
+The screens still read demo data. The Supabase clients and the schema are ready, but the data functions in `src/lib/data.ts` are not connected to them yet. The migration contains the database schema, Row Level Security policies, tracking function, and realtime setup. Keep `.env.local` out of version control.
 
 ## Commands
 
 ```bash
 npm run dev
 npm run lint
+npm test
 npm run build
 npm start
 ```

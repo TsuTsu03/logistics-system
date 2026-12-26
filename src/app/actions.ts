@@ -12,6 +12,7 @@ import {
   resetDemoData,
   type CreateOrderInput,
 } from "@/lib/data";
+import { PAYMENT_METHOD, SERVICE_TYPE } from "@/lib/constants";
 import { quoteShippingFee } from "@/lib/pricing";
 import type { OrderStatus, PaymentMethod, ServiceType } from "@/lib/types";
 
@@ -46,7 +47,10 @@ export async function createBookingAction(
 
   const service_type = (get("service_type") || "standard") as ServiceType;
   const payment_method = (get("payment_method") || "cod") as PaymentMethod;
-  const weight_kg = Number(formData.get("weight_kg")) || undefined;
+  if (!(service_type in SERVICE_TYPE) || !(payment_method in PAYMENT_METHOD)) {
+    return { ok: false, error: "Please choose a service and a payment method." };
+  }
+  const weight_kg = Math.max(0, Number(formData.get("weight_kg"))) || undefined;
   const quotedFee = quoteShippingFee(service_type, weight_kg ?? 1);
 
   const input: CreateOrderInput = {
@@ -62,8 +66,9 @@ export async function createBookingAction(
     declared_value: Number(formData.get("declared_value")) || undefined,
     service_type,
     payment_method,
-    cod_amount: payment_method === "cod" ? Number(formData.get("cod_amount")) || 0 : 0,
-    shipping_fee: Number(formData.get("shipping_fee")) || quotedFee,
+    cod_amount: payment_method === "cod" ? Math.max(0, Number(formData.get("cod_amount")) || 0) : 0,
+    // The booking form is public, so the price is always quoted here.
+    shipping_fee: quotedFee,
     notes: get("notes"),
   };
 
@@ -83,7 +88,8 @@ export async function assignAction(orderId: string, driverId: string, vehicleId?
 }
 
 export async function updateStatusAction(orderId: string, status: OrderStatus, note?: string) {
-  setStatus(orderId, status, note);
+  // Delivery needs proof, so it only happens through podAction.
+  if (status !== "delivered") setStatus(orderId, status, note);
   refresh();
 }
 

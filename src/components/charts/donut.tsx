@@ -20,19 +20,18 @@ export function Donut({
   const total = segments.reduce((s, x) => s + x.value, 0) || 1;
   const r = (size - thickness) / 2;
   const c = 2 * Math.PI * r;
-  let offset = 0;
+  const shown = segments.filter((s) => s.value > 0);
 
   return (
     <div className="flex items-center gap-5">
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="shrink-0">
         <g transform={`rotate(-90 ${size / 2} ${size / 2})`}>
           <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--muted)" strokeWidth={thickness} />
-          {segments
-            .filter((s) => s.value > 0)
-            .map((s, i) => {
+          {shown.map((s, i) => {
               const len = (s.value / total) * c;
               const dash = `${len} ${c - len}`;
-              const el = (
+              const offset = shown.slice(0, i).reduce((sum, x) => sum + (x.value / total) * c, 0);
+              return (
                 <circle
                   key={i}
                   cx={size / 2}
@@ -46,8 +45,6 @@ export function Donut({
                   strokeLinecap="butt"
                 />
               );
-              offset += len;
-              return el;
             })}
         </g>
         {centerValue !== undefined && (

@@ -75,3 +75,8 @@ export function newTrackingCode(): string {
   }
   return `BYH-${body}`;
 }
+
+/** True when a document has expired or will within 30 days. */
+export function expiresSoon(date: string | null): boolean {
+  return date !== null && +new Date(date) < Date.now() + 30 * 86_400_000;
+}

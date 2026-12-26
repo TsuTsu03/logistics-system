@@ -51,7 +51,7 @@ export function OrderActions({
   return (
     <div className="space-y-3">
       {/* Primary status progression */}
-      {status === "pending" && (
+      {(status === "pending" || status === "failed") && (
         <div className="space-y-2">
           <AutoAssign orderId={orderId} pending={pending} run={run} />
           <Button variant="outline" className="w-full" onClick={() => setMode(mode === "assign" ? "idle" : "assign")}>
@@ -75,7 +75,7 @@ export function OrderActions({
         </Button>
       )}
 
-      {(status === "in_transit" || status === "picked_up" || status === "assigned") && (
+      {(status === "in_transit" || status === "picked_up") && (
         <>
           <Button variant="accent" className="w-full" onClick={() => setMode(mode === "deliver" ? "idle" : "deliver")}>
             <CircleCheck /> Deliver + capture proof
@@ -86,7 +86,7 @@ export function OrderActions({
         </>
       )}
 
-      {status !== "pending" && (
+      {status !== "pending" && status !== "failed" && (
         <Button variant="ghost" className="w-full text-danger hover:bg-danger/10" onClick={() => setMode(mode === "fail" ? "idle" : "fail")}>
           <CircleX /> Mark as failed
         </Button>

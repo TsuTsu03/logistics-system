@@ -31,7 +31,6 @@ export function BookingForm({ mode = "internal" }: { mode?: "internal" | "public
 
   return (
     <form action={formAction} className="space-y-6">
-      <input type="hidden" name="shipping_fee" value={fee} />
 
       <section className="grid gap-4 sm:grid-cols-2">
         <h3 className="sm:col-span-2 text-sm font-semibold text-muted-foreground">📦 Sender (Pickup)</h3>

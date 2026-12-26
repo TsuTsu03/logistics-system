@@ -1,5 +1,6 @@
 import { db, resetDemo } from "./demo/store";
 import { newTrackingCode } from "./format";
+import { applyRemittance, canMove, pathKm, planRoute } from "./rules";
 import { distanceKm, uid } from "./utils";
 import type {
   Order,
@@ -163,7 +164,7 @@ export function createOrder(input: CreateOrderInput): OrderWithRelations {
 export function autoAssign(orderId: string): OrderWithRelations | null {
   const data = db();
   const order = data.orders.find((o) => o.id === orderId);
-  if (!order) return null;
+  if (!order || !canMove(order.status, "assigned")) return null;
 
   const available = data.drivers.filter((d) => d.status !== "off_duty");
   const candidates = available.length ? available : data.drivers;
@@ -173,7 +174,7 @@ export function autoAssign(orderId: string): OrderWithRelations | null {
   let bestScore = Infinity;
   for (const d of candidates) {
     const loc = data.locations.find((l) => l.driver_id === d.id)?.location;
-    const score = loc && order.pickup ? distanceKm(loc, order.pickup) : Math.random() * 10;
+    const score = loc && order.pickup ? distanceKm(loc, order.pickup) : 10; // no position on file
     const adjusted = d.status === "available" ? score : score + 5; // prefer free drivers
     if (adjusted < bestScore) {
       bestScore = adjusted;
@@ -201,7 +202,7 @@ export function assignOrder(
 ): OrderWithRelations | null {
   const data = db();
   const order = data.orders.find((o) => o.id === orderId);
-  if (!order) return null;
+  if (!order || !canMove(order.status, "assigned")) return null;
   order.driver_id = driverId;
   if (vehicleId) order.vehicle_id = vehicleId;
   const driver = data.drivers.find((d) => d.id === driverId);
@@ -217,7 +218,7 @@ export function setStatus(
 ): OrderWithRelations | null {
   const data = db();
   const order = data.orders.find((o) => o.id === orderId);
-  if (!order) return null;
+  if (!order || !canMove(order.status, status)) return null;
   order.status = status;
   const ts = new Date().toISOString();
   if (status === "picked_up") order.picked_up_at = ts;
@@ -227,6 +228,8 @@ export function setStatus(
       order.cod_collected = true;
       order.cod_collected_at = ts;
     }
+  }
+  if (["delivered", "failed", "cancelled"].includes(status)) {
     // free up the driver
     const drv = data.drivers.find((d) => d.id === order.driver_id);
     if (drv && !data.orders.some((o) => o.driver_id === drv.id && ["assigned", "picked_up", "in_transit"].includes(o.status) && o.id !== orderId)) {
@@ -251,7 +254,7 @@ export function addPod(
 ): ProofOfDelivery | null {
   const data = db();
   const order = data.orders.find((o) => o.id === orderId);
-  if (!order) return null;
+  if (!order || (order.status !== "delivered" && !canMove(order.status, "delivered"))) return null;
   const existing = data.pods.find((p) => p.order_id === orderId);
   const pod: ProofOfDelivery = {
     id: existing?.id ?? uid("pod"),
@@ -346,30 +349,10 @@ export function optimizeRoute(routeId: string): { before: number; after: number 
   const stops = data.stops.filter((s) => s.route_id === routeId);
   if (stops.length < 2) return null;
 
-  // distance of the current order
-  const pathKm = (seq: typeof stops) => {
-    let total = 0;
-    for (let i = 1; i < seq.length; i++) total += distanceKm(seq[i - 1].location, seq[i].location);
-    return total;
-  };
-  const before = pathKm([...stops].sort((a, b) => a.sequence - b.sequence));
-
   const start =
     data.locations.find((l) => l.driver_id === route.driver_id)?.location ?? stops[0].location;
-  const remaining = [...stops];
-  const ordered: typeof stops = [];
-  let cursor = start;
-  while (remaining.length) {
-    let bestIdx = 0;
-    let bestDist = Infinity;
-    remaining.forEach((s, i) => {
-      const d = distanceKm(cursor, s.location);
-      if (d < bestDist) { bestDist = d; bestIdx = i; }
-    });
-    const [next] = remaining.splice(bestIdx, 1);
-    ordered.push(next);
-    cursor = next.location;
-  }
+  const before = pathKm(start, [...stops].sort((a, b) => a.sequence - b.sequence));
+  const ordered = planRoute(start, stops);
 
   // reassign sequence + cumulative ETA (22 kph travel + 5 min/stop dwell)
   let cumMin = 0;
@@ -381,7 +364,7 @@ export function optimizeRoute(routeId: string): { before: number; after: number 
     prev = s.location;
   });
 
-  const after = pathKm(ordered);
+  const after = pathKm(start, ordered);
   route.total_distance_km = Math.round(after * 10) / 10;
   route.optimized = true;
   return { before: Math.round(before * 10) / 10, after: Math.round(after * 10) / 10 };
@@ -401,11 +384,12 @@ export function getRemittances() {
 export function remit(remId: string, amount: number, method: PaymentMethod, ref: string) {
   const data = db();
   const rem = data.remittances.find((r) => r.id === remId);
-  if (!rem) return null;
-  rem.amount_remitted = Math.min(rem.amount_expected, rem.amount_remitted + amount);
+  const next = rem && applyRemittance(rem.amount_expected, rem.amount_remitted, amount);
+  if (!rem || !next) return null;
+  rem.amount_remitted = next.total;
   rem.method = method;
   rem.reference_no = ref;
-  rem.status = rem.amount_remitted >= rem.amount_expected ? "remitted" : "partial";
+  rem.status = next.status;
   rem.remitted_at = new Date().toISOString();
   return rem;
 }
