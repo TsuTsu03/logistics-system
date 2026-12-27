@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Biyahero — domain model (mirrors the Supabase schema in /supabase/migrations)
+// CourierFlow domain model (mirrors the Supabase schema in /supabase/migrations)
 // ---------------------------------------------------------------------------
 
 export type Role = "owner" | "admin" | "dispatcher" | "driver" | "staff";

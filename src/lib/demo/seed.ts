@@ -160,7 +160,7 @@ const PACKAGES = [
 export function generateDemoData(): DemoDB {
   const org: Organization = {
     id: ORG_ID,
-    name: "Biyahero Express",
+    name: "CourierFlow",
     slug: "biyahero-express",
     logo_url: null,
     plan: "growth",

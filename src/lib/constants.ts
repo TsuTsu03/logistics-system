@@ -23,7 +23,7 @@ interface Meta {
   tone: Tone;
 }
 
-export const ORG_NAME = "Biyahero";
+export const ORG_NAME = "CourierFlow";
 export const ORG_TAGLINE = "Logistics OS for growing businesses";
 
 export const ORDER_STATUS: Record<OrderStatus, Meta> = {

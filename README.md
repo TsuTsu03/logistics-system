@@ -1,6 +1,8 @@
-# Biyahero
+# CourierFlow
 
-Biyahero is a logistics operations dashboard for small and growing delivery businesses. It combines booking, delivery operations, proof of delivery, cash-on-delivery reconciliation, fleet management, and reporting in one Next.js application.
+CourierFlow is a logistics operations dashboard for small and growing delivery businesses. It combines booking, delivery operations, proof of delivery, cash-on-delivery reconciliation, fleet management, and reporting in one Next.js application.
+
+The app was first built under the name `biyahero`. Folder names, package IDs, storage keys and cloud resources still use it.
 
 ## Core workflows
 

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Biyahero — Logistics OS for growing businesses",
+  title: "CourierFlow: Logistics OS for growing businesses",
   description:
     "Booking, real-time tracking, route optimization, proof of delivery, COD reconciliation, billing, fleet and driver management — all in one dashboard.",
 };

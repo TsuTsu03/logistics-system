@@ -1,5 +1,5 @@
 /**
- * Biyahero runs in **demo mode** out of the box (in-memory data, zero config).
+ * CourierFlow runs in **demo mode** out of the box (in-memory data, zero config).
  * The moment you add real Supabase keys to `.env.local`, the app is ready to
  * switch its data layer over to Postgres.
  *
