@@ -48,7 +48,7 @@ export default function TrackingPage() {
           </div>
         </Card>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           {locations.length === 0 ? (
             <EmptyState icon={Truck} title="No drivers on trip" description="Drivers appear here once they have an active delivery." />
           ) : (
